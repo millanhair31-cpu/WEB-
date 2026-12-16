@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colegio 3D y Museo • Recorrido Virtual y Museo Técnico</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Pannellum 360 (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" data-navigate="inicio">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo.svg" alt="Logo" width="28" height="28">
+        </div>
+        <div class="brand-titles">
+          <span class="brand-name">COLEGIO <span>3D</span> & MUSEO</span>
+          <span class="brand-sub">Especialidad de Mecatrónica</span>
+        </div>
+      </a>
+
+      <nav id="nav-menu" class="nav-menu">
+        <a href="#inicio" class="nav-link active" data-view="inicio">Inicio</a>
+        <a href="#colegio-3d" class="nav-link" data-view="colegio-3d">Colegio 3D</a>
+        <a href="#nosotros" class="nav-link" data-view="nosotros">Nosotros</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="hamburger-btn" class="hamburger-btn" aria-label="Menú" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- VISTA 1: INICIO -->
+    <section id="inicio" class="view-section active-view">
+      <div class="container" style="padding-block:4rem;">
+        <span class="badge-tech">SISTEMA VIRTUAL INSTITUCIONAL</span>
+        <h1 class="hero-title" style="margin-top:1rem;">
+          Explora el Colegio: <span class="text-gradient">Recorrido 3D y Museo Técnico</span>
+        </h1>
+        <p class="hero-lead" style="margin:1.5rem 0 2rem;">
+          Bienvenido al gemelo digital interactivo de nuestro colegio técnico. Recorre el colegio en 360° y descubre el museo de dibujo técnico.
+        </p>
+        <button class="btn btn-primary" data-navigate="colegio-3d">
+          Iniciar Recorrido 3D →
+        </button>
+      </div>
+    </section>
+
+    <!-- VISTA 2: COLEGIO 3D -->
+    <section id="colegio-3d" class="view-section">
+      <div class="container">
+
+        <div class="tour-view-header">
+          <div class="tour-header-titles">
+            <span class="badge-tech">INTERFAZ DE EXPLORACIÓN TÉCNICA</span>
+            <h2 class="section-title">Colegio 3D y Museo de Ingeniería</h2>
+          </div>
+        </div>
+
+        <!-- Selector de escenas del colegio -->
+        <div class="panorama-scene-bar" role="tablist">
+          <button class="scene-tab active" data-scene="pasillo">🟢 Pasillo</button>
+          <button class="scene-tab" data-scene="escaleras">🟢 Escaleras</button>
+          <button class="scene-tab" data-scene="tragaluz">☀️ Tragaluz</button>
+          <button class="scene-tab" data-scene="salaEspera">🛋️ Sala de espera</button>
+          <button class="scene-tab" data-scene="aula">📚 Aula</button>
+          <button class="scene-tab" data-scene="techoFan">🌀 Ventilador</button>
+          <button class="scene-tab" data-scene="piso">🧱 Piso</button>
+        </div>
+
+        <!-- VISOR 360 -->
+        <div class="viewport-360-container corner-frame" style="position:relative;">
+          <div id="panorama-360"></div>
+
+          <!-- HUD Superior -->
+          <div class="viewer-hud-top">
+            <div class="hud-pill">
+              <span class="badge-tech" id="hud-scene-badge">PANORAMA // colegio-pasillo.jpg</span>
+              <span id="hud-scene-name" style="font-weight:700; color:#fff;">Pasillo central</span>
+            </div>
+            <div class="hud-pill">
+              <span>YAW: <strong id="hud-yaw">0°</strong></span>
+              <span>PITCH: <strong id="hud-pitch">0°</strong></span>
+              <span>HFOV: <strong id="hud-zoom">100°</strong></span>
+            </div>
+          </div>
+
+          <!-- Aviso CORS -->
+          <div id="cors-notice" class="cors-warning-banner" style="display:none;">
+            <span>⚠ Abre este proyecto con un servidor local (no con doble clic).</span>
+          </div>
+
+          <!-- HUD Inferior -->
+          <div class="viewer-hud-bottom">
+            <div class="scene-selector-bar">
+              <button class="scene-btn active" data-look="formatos">📐 Formatos A4</button>
+              <button class="scene-btn" data-look="acotacion">📏 Acotación</button>
+              <button class="scene-btn" data-look="lineas">✏️ Líneas ISO</button>
+              <button class="scene-btn" data-look="general">🌐 Vista general</button>
+            </div>
+            <div class="viewport-toolbar">
+              <button id="btn-zoom-in" class="tool-btn" title="Acercar">+</button>
+              <button id="btn-zoom-out" class="tool-btn" title="Alejar">−</button>
+              <button id="btn-reset-view" class="tool-btn" title="Centrar">⟲</button>
+              <button id="btn-autorotate" class="tool-btn" title="Rotación">↻</button>
+              <button id="btn-fullscreen" class="tool-btn" title="Pantalla completa">⛶</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VISTA 3: NOSOTROS -->
+    <section id="nosotros" class="view-section">
+      <div class="container" style="padding-block:4rem;">
+        <h1 class="about-hero-title">Mecatrónica Educativa de Alta Precisión</h1>
+        <p class="section-desc" style="margin-top:1rem;">
+          Proyecto desarrollado por estudiantes y docentes del bachillerato técnico vocacional.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container" style="padding-block:2rem; text-align:center; color:#64748b; font-family:'JetBrains Mono',monospace; font-size:.75rem;">
+      © 2026 Colegio Técnico Vocacional • Especialidad de Mecatrónica
+    </div>
+  </footer>
+
+  <!-- MODAL DIBUJO TÉCNICO -->
+  <div id="modal-technical-drawing" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="badge-tech">MUSEO DE DIBUJO TÉCNICO • ISO / DIN</span>
+        </div>
+        <button class="btn-icon" onclick="closeTechnicalDrawingModal()" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <h2 id="modal-td-title">Normas ISO y Formatos Normalizados</h2>
+        <div class="modal-tabs">
+          <button class="modal-tab-btn active" data-tab="tab-formatos">📐 Formatos A4</button>
+          <button class="modal-tab-btn" data-tab="tab-acotacion">📏 Acotación</button>
+          <button class="modal-tab-btn" data-tab="tab-lineas">✏️ Líneas ISO</button>
+          <button class="modal-tab-btn" data-tab="tab-cajetin">🏷️ Cajetín</button>
+        </div>
+
+        <div id="tab-formatos" class="modal-tab-pane active">
+          <p>La norma ISO 216 (DIN 476) estandariza los formatos de lámina. Base A0 = 1 m².</p>
+        </div>
+        <div id="tab-acotacion" class="modal-tab-pane">
+          <p>La acotación ISO 129-1 define líneas, flechas y cifras de cota.</p>
+        </div>
+        <div id="tab-lineas" class="modal-tab-pane">
+          <p>ISO 128 regula tipos de línea y grosores. Proyección diédrica ISO 5456-2.</p>
+        </div>
+        <div id="tab-cajetin" class="modal-tab-pane">
+          <p>ISO 7200 define el cuadro de rotulación (cajetín).</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm" onclick="closeTechnicalDrawingModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-msg" class="toast-msg">
+    <span class="toast-text">Notificación</span>
+  </div>
+
+  <!-- Pannellum JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+  <!-- App JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
